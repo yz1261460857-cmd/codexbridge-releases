@@ -1,8 +1,8 @@
 {
-    "version":  "0.2.75",
-    "sha256":  "432c6daadb2796ddcbbc8ea5a69276070c2781dc171e139d8773ec55be434b6b",
-    "notes":  "- 修：删第三方应用不再留下「点 ✕ 删不掉」的死条目（先摘清单再删 Release，冲突自动重试）。\n- 修：云端项（本机无安装包）也能直接删除。",
-    "zipUrl":  "https://github.com/yz1261460857-cmd/codexbridge-releases/releases/download/v0.2.75/codexbridge-update.zip",
-    "size":  6870716,
-    "publishedAt":  "2026-11-05T12:37:03.8732068+00:00"
+    "version":  "0.2.78",
+    "sha256":  "a8d4d4477881428844110149bc40240982283b4350c8ded1d619438e778b525e",
+    "notes":  "修两个安装、登录链路上的坑：\n\n- 聊天页右上角一直显示「微信未连接」，其实后台早就登录成功了。原因是页面只在打开设置面板时才去查登录状态，聊天页初始化根本没查、也没有定时刷新。现在进页面就查一次，之后每 20 秒刷新一次。\n- 安装目录带中文时（例如 `E:\\AI\\03_应用\\CodexBridge`），登录成功后重启或计划任务拉起服务会失败：安装器生成的启动脚本按 UTF-8 落盘，而 wscript 是按系统 ANSI 读 .vbs 的，脚本里的中文路径变乱码、找不到 node.exe。这版改用程序自带的、纯 ASCII 且路径无关的启动脚本；真要兜底生成时才用 UTF-16 写。",
+    "zipUrl":  "https://github.com/yz1261460857-cmd/codexbridge-releases/releases/download/v0.2.78/codexbridge-update.zip",
+    "size":  6879218,
+    "publishedAt":  "2026-11-28T09:03:17.3976196+00:00"
 }
